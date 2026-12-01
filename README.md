@@ -1,138 +1,129 @@
-<div align="center">
-	<a href="https://frappe.io/hr">
-		<img src=".github/frappe-hr-logo.png" height="80px" width="80px" alt="Frappe HR Logo">
-	</a>
-	<h2>Frappe HR</h2>
-	<p align="center">
-		<p>Open Source, modern, and easy-to-use HR and Payroll Software</p>
-	</p>
+# Agentic HCM
 
-[![CI](https://github.com/frappe/hrms/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/frappe/hrms/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/frappe/hrms/branch/develop/graph/badge.svg?token=0TwvyUg3I5)](https://codecov.io/gh/frappe/hrms)
+Open-source human capital management software that companies can use to build and operate their own HCM systems, with agents at the center of how work gets done.
 
-<a href="https://trendshift.io/repositories/10972" target="_blank"><img src="https://trendshift.io/api/badge/repositories/10972" alt="frappe%2Fhrms | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-</div>
+This project is a fork of [Frappe HR](https://github.com/frappe/hrms). It builds on an existing HR and payroll foundation with a new direction: agent-first workflows, an interface organized around human decisions, AI-aware hiring, and data science for workforce planning and operations.
 
-<div align="center">
-	<img src=".github/hrms-hero.png"/>
-</div>
+**Status:** This fork currently contains the inherited Frappe HR application. The agent-first experience, AI-aware hiring capabilities, interview proctor, and data science capabilities described below are the roadmap, not implemented features of this fork yet.
 
-<div align="center">
-	<a href="https://frappe.io/hr">Website</a>
-	-
-	<a href="https://docs.frappe.io/hr/introduction">Documentation</a>
-</div>
+## Why this fork exists
 
-## Frappe HR
+Companies should be able to own, customize, and extend the software that runs their people operations. Our goal is to provide an open-source HCM foundation they can adapt to their own policies, processes, integrations, and agents.
 
-Frappe HR has everything you need to drive excellence within the company. It's a complete HRMS solution with over 13 different modules right from Employee Management, Onboarding, Leaves, to Payroll, Taxation, and more!
+The operating principle is to accelerate HR workflows as fast as possible. Agents should move work forward continuously, and people should have a clear view of the work that needs their input or judgment.
 
-## Motivation
-When Frappe team started growing in terms of size, we needed an open-source HR and Payroll software. We didn't find any "true" open-source HR software out there and so decided to build one ourselves.
-Initially, it was a set of modules within ERPNext but version 14 onwards, as the modules became more mature, Frappe HR was created as a separate product.
+## Agent-first workflows
 
-## Key Features
+Every workflow should be executable and modifiable by agents. Agent access is a core product requirement across recruiting, onboarding, employee administration, leave, attendance, scheduling, payroll, and other HCM workflows.
 
-- **Employee Lifecycle**: From onboarding employees, managing promotions and transfers, all the way to documenting feedback with exit interviews, make life easier for employees throughout their life cycle.
-- **Leave and Attendance**: Configure leave policies, pull regional holidays with a click, check-in and check-out with geolocation capturing, track leave balances and attendance with reports.
-- **Expense Claims and Advances**: Manage employee advances, claim expenses, configure multi-level approval workflows, all this with seamless integration with ERPNext accounting.
-- **Performance Management**: Track goals, align goals with key result areas (KRAs), enable employees to evaluate themselves, make managing appraisal cycles easy.
-- **Payroll & Taxation**: Create salary structures, configure income tax slabs, run standard payroll, accommodate additional salaries and off cycle payments, view income breakup on salary slips and so much more.
-- **Frappe HR Mobile App**: Apply for and approve leaves on the go, check-in and check-out, access employee profile right from the mobile app.
+The planned workflow model lets agents:
 
-<details open>
+- Discover available actions, required inputs, permissions, and the current state of work.
+- Create, inspect, update, and execute workflows through programmatic interfaces.
+- Coordinate dependent tasks and carry work across systems and departments.
+- Identify missing information, request human input or decisions, and resume when the blocker is resolved.
+- Operate within company-defined permissions and approval policies, with a record of actions and outcomes.
 
-<summary>View Screenshots</summary>
-	<img src=".github/hrms-appraisal.png"/>
-	<img src=".github/hrms-requisition.png"/>
-	<img src=".github/hrms-attendance.png"/>
-	<img src=".github/hrms-salary.png"/>
-	<img src=".github/hrms-pwa.png"/>
-</details>
+For example, an onboarding agent should be able to start an onboarding workflow, collect required information, coordinate tasks, surface an approval that is blocking progress, and continue once the decision is recorded.
 
-### Under the Hood
+### An interface built around human decisions
 
-- [**Frappe Framework**](https://github.com/frappe/frappe): A full-stack web application framework written in Python and Javascript. The framework provides a robust foundation for building web applications, including a database abstraction layer, user authentication, and a REST API.
+The interface will prioritize work blocked by human input or requiring a human decision. It should make clear what is waiting, why it is blocked, who can resolve it, and what happens next.
 
-- [**Frappe UI**](https://github.com/frappe/frappe-ui): A Vue-based UI library, to provide a modern user interface. The Frappe UI library provides a variety of components that can be used to build single-page applications on top of the Frappe Framework.
+People should be able to review the relevant context, provide missing information, approve or change a proposed action, and return the workflow to the agent. The aim is to reduce waiting, handoffs, and repetitive administrative work throughout the employee lifecycle.
 
-## Production Setup
+## Onboarding and employee development plan
 
-### Managed Hosting
+The [onboarding implementation plan](docs/onboarding-plan.md) covers a company knowledge guide built around company concepts and relationships, agent-executed onboarding tasks, and an interface for resolving human blockers. It also starts employee development on day one: a supplemental background and skills interview, an evidence-backed role readiness profile, potential development gaps, and goals and expectations agreed by the employee and manager. The plan preserves the full scope, delivery phases, and acceptance criteria.
 
-You can try [Frappe Cloud](https://frappecloud.com), a simple, user-friendly and sophisticated [open-source](https://github.com/frappe/press) platform to host Frappe applications with peace of mind.
+## AI-aware hiring
 
-It takes care of installation, setup, upgrades, monitoring, maintenance and support of your Frappe deployments. It is a fully featured developer platform with an ability to manage and control multiple Frappe deployments.
+Hiring workflows need to account for AI and agents on the applicant side as well as the employer side. This fork will include capabilities for companies to define and apply their policies on AI assistance during applications and interviews.
 
-<div>
-	<a href="https://frappecloud.com/hrms/signup" target="_blank">
-		<picture>
-			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/try-on-fc-white.png">
-			<img src="https://frappe.io/files/try-on-fc-black.png" alt="Try on Frappe Cloud" height="28" />
-		</picture>
-	</a>
-</div>
+Planned capabilities include:
 
+- **Controls on AI-assisted applications:** Configurable limits on AI-assisted and automated submissions, with mechanisms to reduce bulk application spam.
+- **Resume screening:** Tools to screen out junk AI-generated resumes and flag low-quality, repetitive, or inconsistent application content for review.
+- **Interview proctor:** A program designed to detect indications of AI-assisted interviews and surface supporting evidence to reviewers.
+
+These capabilities will need evaluation against real hiring conditions, including false positives and missed detections. Detection findings should carry their evidence and uncertainty into human review, rather than automatically determining a candidate's outcome.
+
+## Data science for HR operations
+
+A dedicated data science capability will research, develop, and evaluate models that help companies anticipate demand and improve HR operations.
+
+Initial areas of work include:
+
+- **Application demand:** Forecast application volume and recruiting workload to help teams plan capacity.
+- **Schedule generation:** Generate staffing schedules around availability, coverage requirements, and company constraints.
+- **Payroll forecasting:** Model future payroll costs and explore changes in headcount, compensation, and staffing plans.
+- **Further HR models:** Extend into additional planning and operational problems as useful data and validated use cases emerge.
+
+The goal is to bring useful models into agent workflows and human decision points, with explicit assumptions, measurable performance, and results that can be inspected.
+
+## Existing HCM foundation
+
+The inherited Frappe HR application provides modules for:
+
+- Recruitment and employee lifecycle management, including onboarding, transfers, promotions, and exits.
+- Leave, attendance, shifts, and expense claims.
+- Performance management and appraisals.
+- Payroll and taxation.
+- Employee self-service through the Frappe HR mobile app.
+
+The application is built on [Frappe Framework](https://github.com/frappe/frappe), a Python and JavaScript framework with authentication, database access, and REST APIs, and uses [Frappe UI](https://github.com/frappe/frappe-ui) for Vue-based interfaces. It also depends on ERPNext.
 
 ## Development setup
-### Docker
-You need Docker, docker-compose and git setup on your machine. Refer [Docker documentation](https://docs.docker.com/). After that, run the following commands:
+
+The application package is still named `hrms`. This fork retains the upstream application structure and development tooling.
+
+### Clone this fork
+
+```sh
+git clone https://github.com/jamesdvance/hrms.git
+cd hrms
+git remote add upstream https://github.com/frappe/hrms.git
 ```
-git clone https://github.com/frappe/hrms
-cd hrms/docker
+
+### Local development with Bench
+
+Follow the [Frappe installation instructions](https://frappeframework.com/docs/user/en/installation) to prepare a Bench environment and its dependencies. From your Bench directory, fetch this fork explicitly:
+
+```sh
+bench get-app --branch develop erpnext
+bench get-app --branch develop https://github.com/jamesdvance/hrms.git
+bench new-site hrms.localhost
+bench --site hrms.localhost install-app hrms
+bench --site hrms.localhost add-to-hosts
+bench start
+```
+
+Use compatible Frappe and ERPNext versions. The current dependency constraints are in [pyproject.toml](pyproject.toml). Open the development server address reported by Bench.
+
+### Inherited Docker starter
+
+The repository includes an upstream Docker development starter in [docker/](docker/). Its [initialization script](docker/init.sh) currently uses `bench get-app hrms`, which fetches upstream HRMS instead of this fork. To use the fork in a fresh Docker environment, change that command to the explicit fork URL shown above before starting it.
+
+```sh
+cd docker
 docker-compose up
 ```
 
-Wait for some time until the setup script creates a site. After that you can access `http://localhost:8000` in your browser and the login screen for HR should show up.
-
-Use the following credentials to log in:
-
-- Username: `Administrator`
-- Password: `admin`
-
-### Local
-
-1. Set up bench by following the [Installation Steps](https://frappeframework.com/docs/user/en/installation) and start the server and keep it running
-	```sh
-	$ bench start
-	```
-2. In a separate terminal window, run the following commands
-	```sh
-	$ bench new-site hrms.localhost
-	$ bench get-app erpnext
-	$ bench get-app hrms
-	$ bench --site hrms.localhost install-app hrms
-	$ bench --site hrms.localhost add-to-hosts
-	```
-3. You can access the site at `http://hrms.localhost:8080`
-
-## Learning and Community
-
-1. [Frappe School](https://frappe.school) - Learn Frappe Framework and ERPNext from the various courses by the maintainers or from the community.
-2. [Documentation](https://docs.frappe.io/hr) - Extensive documentation for Frappe HR.
-3. [User Forum](https://discuss.erpnext.com/) - Engage with the community of ERPNext users and service providers.
-4. [Telegram Group](https://t.me/frappehr) - Get instant help from the community of users.
-
+After initialization, the starter serves the app at `http://localhost:8000` with username `Administrator` and password `admin`. These are the starter's development credentials; production deployments require their own configuration.
 
 ## Contributing
 
-1. [Issue Guidelines](https://github.com/frappe/erpnext/wiki/Issue-Guidelines)
-1. [Report Security Vulnerabilities](https://erpnext.com/security)
-1. [Pull Request Requirements](https://github.com/frappe/erpnext/wiki/Contribution-Guidelines)
+Contributions should help companies build their own HCM systems and advance the roadmap above. Useful starting points include agent-accessible workflow interfaces, human decision queues, hiring integrity evaluation, and operational forecasting models.
 
+Use [this fork's issues](https://github.com/jamesdvance/hrms/issues) and [pull requests](https://github.com/jamesdvance/hrms/pulls) for work on this project. Describe the workflow or problem, the proposed behavior, and how the change can be evaluated. Clearly distinguish implemented capabilities from proposals and experiments.
 
-## Logo and Trademark Policy
+## Upstream and license
 
-Please read our [Logo and Trademark Policy](TRADEMARK_POLICY.md).
+This project builds on the work of Frappe Technologies and the Frappe HR community. Upstream documentation describes the inherited product; the roadmap on this page describes this fork's intended direction.
 
-<br />
-<br />
-<div align="center" style="padding-top: 0.75rem;">
-	<a href="https://frappe.io" target="_blank">
-		<picture>
-			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/Frappe-white.png">
-			<img src="https://frappe.io/files/Frappe-black.png" alt="Frappe Technologies" height="28"/>
-		</picture>
-	</a>
-</div>
+- [Frappe HR source](https://github.com/frappe/hrms)
+- [Frappe HR documentation](https://docs.frappe.io/hr)
+- [Frappe School](https://frappe.school)
+- [Frappe community forum](https://discuss.erpnext.com/)
 
+The inherited code is distributed under the GNU General Public License v3. See [license.txt](license.txt).
